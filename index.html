@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173d32">
+<title>PesoSuíno 3D</title>
+<style>
+:root{--green:#173d32;--green2:#245b49;--lime:#d8eddf;--bg:#f4f7f5;--ink:#17251f;--muted:#64736b;--line:#dce6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+header .brand{font-size:22px;font-weight:800;letter-spacing:.2px}header p{margin:5px 0 0;color:#d5e6dc;font-size:13px}
+main{max-width:720px;margin:auto;padding:18px 14px 40px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 3px 14px #173d320a}
+h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff}
+button{border:0;border-radius:12px;padding:13px 16px;font:700 14px system-ui;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%}.secondary{background:var(--lime);color:var(--green)}.danger{background:#fff0ed;color:#a43b2b}
+.actions{display:flex;gap:9px;margin-top:12px}.actions button{flex:1}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:14px}nav button{white-space:nowrap;background:#e6eee9;color:var(--green)}nav button.active{background:var(--green);color:white}
+video{width:100%;background:#101714;border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+.pill{display:inline-block;background:#edf5ef;color:#245b49;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:700}
+.step{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}.num{width:28px;height:28px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;color:var(--green);font-weight:800}.step.done .num{background:var(--green);color:white}
+.hidden{display:none!important}.record{padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.warning{background:#fff7e8;border:1px solid #f2dfb8;color:#75531a;padding:12px;border-radius:12px;font-size:13px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+</style></head>
+<body>
+<header><div class="brand">🐖 PesoSuíno 3D</div><p>Captura guiada e gestão individual de animais</p></header>
+<main>
+<nav><button class="active" data-tab="home">Início</button><button data-tab="capture">Nova captura</button><button data-tab="animals">Animais</button><button data-tab="history">Histórico</button></nav>
+<section id="home" class="tab">
+ <div class="card"><span class="pill">PROTÓTIPO FUNCIONAL · FASE 1</span><h2 style="margin-top:12px">Bem-vindo ao PesoSuíno 3D</h2><p class="muted">Cadastre cada animal e faça uma captura guiada em quatro ângulos. O modelo de estimativa de peso será integrado após calibração e validação com dados reais.</p><button class="primary" onclick="showTab('capture')">Iniciar captura</button></div>
+ <div class="card"><h2>Fluxo de captura</h2><div class="step"><span class="num">1</span><div><b>Identificar animal</b><div class="muted">Código individual e categoria</div></div></div><div class="step"><span class="num">2</span><div><b>Calibrar escala</b><div class="muted">Sensor compatível ou marcador físico conhecido</div></div></div><div class="step"><span class="num">3</span><div><b>Gravar quatro ângulos</b><div class="muted">Lateral, traseira, lado oposto e visão complementar</div></div></div><div class="step"><span class="num">4</span><div><b>Analisar</b><div class="muted">Reconstrução, medidas e estimativa validada</div></div></div></div>
+ <div class="warning"><b>Transparência:</b> esta versão ainda não calcula peso real. Uma estimativa confiável exige modelo treinado e comparado com pesagens de referência. Não use resultados experimentais para decisões comerciais ou veterinárias.</div>
+</section>
+<section id="capture" class="tab hidden">
+ <div class="card"><h2>Identificação do animal</h2><label for="animal">Código ou nome individual</label><input id="animal" placeholder="Ex.: SU-0001"><label for="category">Categoria aproximada</label><select id="category"><option>Não informado</option><option>Leitão</option><option>Crescimento</option><option>Terminação</option><option>Adulto</option></select><label for="marker">Calibração</label><select id="marker"><option value="marker">Marcador físico de dimensão conhecida</option><option value="depth">Sensor de profundidade compatível</option><option value="unknown">Ainda não calibrado</option></select></div>
+ <div class="card"><h2>Captura guiada</h2><p class="muted" id="instruction">Permita o acesso à câmera e siga as quatro etapas. Grave com o animal inteiro visível, em local iluminado e mantendo distância constante.</p><video id="video" autoplay playsinline muted></video><div class="step" id="step0"><span class="num">1</span><div><b>Lateral esquerda</b><div class="muted">Corpo inteiro, câmera na altura do tronco</div></div></div><div class="step" id="step1"><span class="num">2</span><div><b>Vista traseira</b><div class="muted">Centralize a largura do tronco</div></div></div><div class="step" id="step2"><span class="num">3</span><div><b>Lateral direita</b><div class="muted">Mantenha distância e iluminação</div></div></div><div class="step" id="step3"><span class="num">4</span><div><b>Vista frontal/complementar</b><div class="muted">Evite aproximar demais a câmera</div></div></div><div class="actions"><button class="secondary" id="startCamera">Ativar câmera</button><button class="primary" id="record">Gravar etapa 1</button></div><p class="muted" id="status">A câmera ainda não foi ativada.</p><div class="actions"><button class="secondary" id="next" disabled>Próxima etapa</button><button class="danger" id="stop">Encerrar câmera</button></div></div>
+ <div class="card"><h2>Envio da captura</h2><p class="muted">Os vídeos desta demonstração ficam temporariamente no navegador. O envio seguro para armazenamento online será conectado na próxima fase, com autenticação e consentimento.</p><button class="primary" id="save" disabled>Salvar registro de captura</button></div>
+</section>
+<section id="animals" class="tab hidden"><div class="card"><h2>Animais cadastrados</h2><div id="animalList" class="muted">Nenhum animal cadastrado ainda.</div></div></section>
+<section id="history" class="tab hidden"><div class="card"><h2>Histórico de capturas</h2><div id="historyList" class="muted">Nenhuma captura registrada ainda.</div></div></section>
+<footer>PesoSuíno 3D · Protótipo inicial · Estimativas ainda não habilitadas</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];function showTab(id){tabs.forEach(t=>t.classList.toggle('hidden',t.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='animals'||id==='history')render();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+let stream=null,recorder=null,chunks=[],clips=[],step=0;
+const video=document.getElementById('video'),statusEl=document.getElementById('status');
+const names=['Lateral esquerda','Vista traseira','Lateral direita','Vista frontal/complementar'];
+document.getElementById('startCamera').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});video.srcObject=stream;statusEl.textContent='Câmera ativa. Posicione o animal inteiro no enquadramento.';}catch(e){statusEl.textContent='Não foi possível acessar a câmera. Verifique a permissão e abra em HTTPS.';}};
+function recordClick(){if(!stream){statusEl.textContent='Ative a câmera primeiro.';return;}if(!window.MediaRecorder){statusEl.textContent='Este navegador não oferece gravação compatível.';return;}chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{clips[step]=new Blob(chunks,{type:recorder.mimeType||'video/webm'});document.getElementById('step'+step).classList.add('done');document.getElementById('next').disabled=false;statusEl.textContent=names[step]+' gravada nesta sessão.';if(clips.filter(Boolean).length===4)document.getElementById('save').disabled=false;document.getElementById('record').textContent='Gravar etapa '+(step+1);document.getElementById('record').onclick=recordClick;};recorder.start();statusEl.textContent='Gravando '+names[step]+'. Toque em “Parar gravação” quando concluir.';document.getElementById('record').textContent='Parar gravação';document.getElementById('record').onclick=()=>{if(recorder && recorder.state==='recording')recorder.stop();};}document.getElementById('record').onclick=recordClick;
+document.getElementById('next').onclick=()=>{step=Math.min(step+1,3);document.getElementById('instruction').textContent='Agora capture: '+names[step]+'. Mantenha o corpo inteiro visível.';document.getElementById('record').textContent='Gravar etapa '+(step+1);document.getElementById('next').disabled=true;};
+document.getElementById('stop').onclick=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;statusEl.textContent='Câmera encerrada.';}};
+document.getElementById('save').onclick=()=>{const id=document.getElementById('animal').value.trim();if(!id){alert('Informe o código ou nome do animal.');return;}const records=JSON.parse(localStorage.getItem('ps3d_records')||'[]');records.unshift({id,category:document.getElementById('category').value,calibration:document.getElementById('marker').value,date:new Date().toLocaleString('pt-BR'),angles:clips.filter(Boolean).length,note:'Captura registrada; análise de peso ainda não disponível.'});localStorage.setItem('ps3d_records',JSON.stringify(records));statusEl.textContent='Registro salvo neste navegador. Integração online pendente.';render();};
+function render(){const r=JSON.parse(localStorage.getItem('ps3d_records')||'[]');document.getElementById('animalList').innerHTML=r.length?r.map(x=>`<div class="record"><b>${escapeHtml(x.id)}</b><div class="muted">${escapeHtml(x.category)} · ${x.date}</div></div>`).join(''):'Nenhum animal cadastrado ainda.';document.getElementById('historyList').innerHTML=r.length?r.map(x=>`<div class="record"><b>${escapeHtml(x.id)}</b><div class="muted">${x.date} · ${x.angles}/4 ângulos · ${escapeHtml(x.note)}</div></div>`).join(''):'Nenhuma captura registrada ainda.';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script></body></html>
